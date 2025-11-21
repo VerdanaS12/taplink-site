@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Олександра - Чат-боти для бізнесу</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 40px 30px;
+            text-align: center;
+            color: white;
+        }
+
+        .avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: white;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 50px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+
+        .avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .header p {
+            font-size: 16px;
+            opacity: 0.95;
+            line-height: 1.5;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .description {
+            text-align: center;
+            color: #333;
+            line-height: 1.7;
+            margin-bottom: 30px;
+            font-size: 15px;
+        }
+
+        .description strong {
+            color: #667eea;
+            display: block;
+            margin-bottom: 15px;
+            font-size: 17px;
+        }
+
+        .benefits {
+            background: #f8f9ff;
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 30px;
+        }
+
+        .benefits h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 18px;
+            text-align: center;
+        }
+
+        .benefit-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 12px;
+            font-size: 14px;
+            color: #555;
+        }
+
+        .benefit-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .benefit-item span {
+            margin-right: 10px;
+            font-size: 18px;
+        }
+
+        .cta-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 18px 25px;
+            border-radius: 15px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #667eea;
+            border: 2px solid #667eea;
+        }
+
+        .btn-secondary:hover {
+            background: #667eea;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .btn span {
+            margin-right: 8px;
+            font-size: 20px;
+        }
+
+        .faq-section {
+            margin-top: 30px;
+        }
+
+        .faq-title {
+            text-align: center;
+            color: #667eea;
+            font-size: 22px;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .faq-item {
+            background: #f8f9ff;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .faq-item:hover {
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.2);
+        }
+
+        .faq-question {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 15px;
+        }
+
+        .faq-answer {
+            color: #666;
+            line-height: 1.6;
+            font-size: 14px;
+            display: none;
+            padding-top: 10px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .faq-item.active .faq-answer {
+            display: block;
+        }
+
+        .faq-item.active .arrow {
+            transform: rotate(180deg);
+        }
+
+        .arrow {
+            transition: transform 0.3s ease;
+            color: #667eea;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #999;
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                border-radius: 20px;
+            }
+            
+            .header h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="avatar">
+                <img src="https://i.postimg.cc/Hnngh6NY/Gemini-Generated-Image-l73q80l73q80l73q.png" alt="Олександра">
+            </div>
+            <h1>Олександра</h1>
+            <p>Професійна розробка чат-ботів для Telegram та Instagram Direct</p>
+        </div>
+
+        <div class="content">
+            <div class="description">
+                <strong>🚀 Автоматизація, що виводить бізнес на новий рівень</strong>
+                <p>Втомились втрачати клієнтів через повільні відповіді?<br>
+                Мої боти працюють замість вас: обробляють заявки миттєво, відповідають на питання 24/7 і доводять до покупки, навіть коли ви спите.</p>
+            </div>
+
+            <div class="benefits">
+                <h3>Що отримаєте:</h3>
+                <div class="benefit-item">
+                    <span>💰</span>
+                    <div><strong>Більше продажів</strong> – бот не пропустить жодної заявки</div>
+                </div>
+                <div class="benefit-item">
+                    <span>⚡</span>
+                    <div><strong>Менше рутини</strong> – автоматичні відповіді та прийом замовлень</div>
+                </div>
+                <div class="benefit-item">
+                    <span>🌙</span>
+                    <div><strong>Постійна робота</strong> – ваш асистент онлайн цілодобово</div>
+                </div>
+            </div>
+
+            <div class="cta-buttons">
+                <a href="https://t.me/flowcraft_chatbot" class="btn btn-primary">
+                    <span>👀</span> Як виглядатиме бот
+                </a>
+                <a href="https://t.me/aleksatanaeva" class="btn btn-secondary">
+                    <span>💬</span> Написати в Telegram
+                </a>
+            </div>
+
+            <div class="faq-section">
+                <h2 class="faq-title">❓ Часті питання</h2>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Скільки коштує розробка бота?
+                        <span class="arrow">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        Вартість залежить від складності та функціоналу. Базовий бот для приймання замовлень – від 5000 грн. Складніші рішення з інтеграціями, платежами та CRM – від 10000 грн. Точну ціну озвучу після обговорення ваших потреб.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Що входить у пакет розробки?
+                        <span class="arrow">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        ✅ Розробка бота під ключ<br>
+                        ✅ Налаштування меню та команд<br>
+                        ✅ Інтеграція з вашими системами (за потреби)<br>
+                        ✅ Тестування функціоналу<br>
+                        ✅ Інструкція для адміністрування<br>
+                        ✅ Місяць технічної підтримки
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Скільки часу займає розробка?
+                        <span class="arrow">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        Базовий бот можна запустити за 3-5 робочих днів. Складні проєкти з додатковими інтеграціями – 1-2 тижні. Все залежить від обсягу робіт та швидкості надання матеріалів з вашого боку.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Як працює бот після запуску?
+                        <span class="arrow">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        Бот працює 24/7 автоматично. Він приймає заявки, відповідає на питання клієнтів за заготовленими сценаріями, збирає контакти та надсилає вам сповіщення про нові замовлення. Ви можете змінювати тексти та налаштування самостійно або звернутися до мене.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Для якого бізнесу підходить?
+                        <span class="arrow">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        🛍️ Онлайн-магазини<br>
+                        📚 Онлайн-курси та школи<br>
+                        💅 Салони краси та майстри<br>
+                        🏋️ Фітнес-тренери<br>
+                        🍕 Доставка їжі<br>
+                        💼 Консультанти та експерти<br>
+                        Та будь-який бізнес, де є комунікація з клієнтами!
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Чи потрібні технічні знання для роботи з ботом?
+                        <span class="arrow">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        Ні! Я налаштую все так, щоб вам було просто керувати ботом. Надам зрозумілу інструкцію та навчу основним функціям. Якщо виникнуть питання – завжди допоможу.
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer">
+                <p>© 2024 Олександра | Чат-боти для бізнесу</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // FAQ accordion
+        const faqItems = document.querySelectorAll('.faq-item');
+        
+        faqItems.forEach(item => {
+            item.addEventListener('click', () => {
+                const isActive = item.classList.contains('active');
+                
+                // Close all items
+                faqItems.forEach(i => i.classList.remove('active'));
+                
+                // Open clicked item if it wasn't active
+                if (!isActive) {
+                    item.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
